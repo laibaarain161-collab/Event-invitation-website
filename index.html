@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grand Event Invitation</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    line-height:1.6;
+    color:#333;
+    padding-top:80px;
+}
+
+/* NAVBAR */
+.navbar{
+    position:fixed;
+    top:0;
+    width:100%;
+    background:rgba(0,0,0,0.7);
+    backdrop-filter:blur(8px);
+    z-index:1000;
+}
+
+.nav-container{
+    max-width:1200px;
+    margin:auto;
+    padding:15px 10%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    color:white;
+    font-size:1.5rem;
+    font-weight:bold;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:25px;
+    font-size:0.95rem;
+}
+
+nav a:hover{
+    color:#ff9800;
+}
+
+.nav-btn{
+    background:#ff9800;
+    padding:8px 18px;
+    border-radius:20px;
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    background:url("https://images.unsplash.com/photo-1528605248644-14dd04022da1") center/cover no-repeat;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    position:relative;
+}
+
+.hero::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.6);
+}
+
+.hero-content{
+    position:relative;
+    z-index:1;
+}
+
+.hero h1{
+    font-size:3rem;
+    margin-bottom:15px;
+}
+
+.hero p{
+    font-size:1.2rem;
+    margin-bottom:25px;
+}
+
+.hero a{
+    text-decoration:none;
+    background:#ff9800;
+    color:white;
+    padding:15px 35px;
+    border-radius:30px;
+}
+
+/* SECTIONS */
+section{
+    padding:70px 10%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.section-title h2{
+    font-size:2.3rem;
+    color:#2575fc;
+}
+
+/* ABOUT */
+.about{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    align-items:center;
+}
+
+.about img{
+    width:100%;
+    border-radius:15px;
+}
+
+/* DETAILS */
+.details{
+    background:#f5f7fb;
+}
+
+.detail-box{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+}
+
+.box{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+.box h3{
+    margin-bottom:10px;
+    color:#2575fc;
+}
+
+/* GALLERY */
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.gallery img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    border-radius:15px;
+}
+
+/* SCHEDULE */
+.schedule ul{
+    max-width:600px;
+    margin:auto;
+}
+
+.schedule li{
+    background:white;
+    margin-bottom:15px;
+    padding:15px 20px;
+    border-left:6px solid #2575fc;
+    list-style:none;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* RSVP */
+.rsvp{
+    background:linear-gradient(135deg,#6a11cb,#2575fc);
+    color:white;
+    text-align:center;
+}
+
+.rsvp h2{
+    color:white;
+}
+
+.rsvp p{
+    margin:20px 0;
+}
+
+/* RSVP FORM */
+.rsvp-form{
+    max-width:500px;
+    margin:30px auto 0;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 15px 30px rgba(0,0,0,0.2);
+}
+
+.rsvp-form input,
+.rsvp-form select,
+.rsvp-form textarea{
+    width:100%;
+    padding:12px 15px;
+    margin-bottom:15px;
+    border:none;
+    border-radius:10px;
+    font-size:0.95rem;
+    outline:none;
+}
+
+.rsvp-form textarea{
+    resize:none;
+    height:100px;
+}
+
+.rsvp-form button{
+    width:100%;
+    background:#2575fc;
+    color:white;
+    border:none;
+    padding:14px;
+    font-size:1rem;
+    border-radius:30px;
+    cursor:pointer;
+}
+
+.rsvp-form button:hover{
+    background:#1b5fd1;
+}
+
+/* CONTACT FORM */
+#contact {
+    background:#f5f7fb;
+    padding:70px 10%;
+}
+
+#contact .rsvp-form button {
+    background:#2575fc;
+}
+
+#contact .rsvp-form button:hover {
+    background:#1b5fd1;
+}
+
+.contact-form {
+    max-width:500px;
+    margin:auto;
+}
+
+/* FOOTER */
+footer{
+    background:#111;
+    color:#bbb;
+    text-align:center;
+    padding:30px;
+}
+
+@media(max-width:768px){
+    .about{
+        grid-template-columns:1fr;
+    }
+
+    .hero h1{
+        font-size:2.2rem;
+    }
+
+    nav a{
+        margin-left:15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="nav-container">
+        <div class="logo">Grand Event</div>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#details">Details</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#schedule">Schedule</a>
+            <a href="#rsvp" class="nav-btn">RSVP</a>
+            <a href="#contact" class="nav-btn">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>You're Invited!</h1>
+        <p>Join us for a grand celebration</p>
+        <a href="#rsvp">RSVP Now</a>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <div class="section-title">
+        <h2>About The Event</h2>
+    </div>
+    <div class="about">
+        <div>
+            <p>We are excited to invite you to a memorable celebration filled with joy, music, laughter, and unforgettable moments.</p>
+            <p>Come dressed in your best attire and be ready to celebrate with us!</p>
+        </div>
+        <img src="photos/banner.jpg" alt="Event">
+    </div>
+</section>
+
+<!-- DETAILS -->
+<section class="details" id="details">
+    <div class="section-title">
+        <h2>Event Details</h2>
+    </div>
+    <div class="detail-box">
+        <div class="box"><h3>Date</h3><p>25 March 2026</p></div>
+        <div class="box"><h3>Time</h3><p>6:00 PM Onwards</p></div>
+        <div class="box"><h3>Venue</h3><p>Grand City Hall</p></div>
+        <div class="box"><h3>Dress Code</h3><p>Formal / Party Wear</p></div>
+    </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+    <div class="section-title">
+        <h2>Event Gallery</h2>
+    </div>
+    <div class="gallery">
+        <img src="photos/al-elmes-ULHxWq8reao-unsplash.jpg" alt="Gallery 1">
+        <img src="photos/andy-wang-5mwo_CgCXaA-unsplash.jpg" alt="Gallery 2">
+        <img src="photos/chuttersnap-aEnH4hJ_Mrs-unsplash.jpg" alt="Gallery 3">
+        <img src="photos/banner.jpg" alt="Gallery 4">
+    </div>
+</section>
+
+<!-- SCHEDULE -->
+<section class="schedule" id="schedule">
+    <div class="section-title">
+        <h2>Event Schedule</h2>
+    </div>
+    <ul>
+        <li>6:00 PM – Welcome Drinks</li>
+        <li>7:00 PM – Opening Ceremony</li>
+        <li>8:00 PM – Dinner & Music</li>
+        <li>9:30 PM – Dance & Celebration</li>
+        <li>11:00 PM – Closing</li>
+    </ul>
+</section>
+
+<!-- RSVP -->
+<section class="rsvp" id="rsvp">
+    <h2>Confirm Your Presence</h2>
+    <p>We would love to have you with us on this special day.</p>
+
+    <form class="rsvp-form">
+        <input type="text" placeholder="Full Name" required>
+        <input type="email" placeholder="Email Address" required>
+
+        <select required>
+            <option value="">Number of Guests</option>
+            <option>1 Guest</option>
+            <option>2 Guests</option>
+            <option>3 Guests</option>
+            <option>4+ Guests</option>
+        </select>
+
+        <textarea placeholder="Message (optional)"></textarea>
+        <button type="submit">Submit RSVP</button>
+    </form>
+</section>
+
+<!-- CONTACT US -->
+<section id="contact">
+    <div class="section-title">
+        <h2>Contact Us</h2>
+    </div>
+    <p style="text-align:center; max-width:700px; margin:auto; margin-bottom:30px;">
+        If you have any questions or need assistance, feel free to reach out to us.
+    </p>
+    <div class="contact-form">
+        <form class="rsvp-form">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea placeholder="Your Message" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Grand Event | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>
